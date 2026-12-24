@@ -99,7 +99,8 @@ http.route({
         : e instanceof Anthropic.APIError ? `claude ${e.status ?? "connection"}` : "unexpected";
       console.error(`Run failed: ${kind}`);
       await ctx.runMutation(internal.limits.giveBack, { who, day: turn.day });
-      return problem(502, "failed", "Claude couldn't finish that one. This try wasn't counted. Please try again in a minute.", { left: turn.left + 1 });
+      // 503, not 502: the network in front of Convex replaces a 502 with its own bare error page.
+      return problem(503, "failed", "Claude couldn't finish that one. This try wasn't counted. Please try again in a minute.", { left: turn.left + 1 });
     }
   }),
 });

@@ -10,4 +10,6 @@ Paste a week of team messages, get one clear page: what shipped, what needs you,
 
 Rules: pasted text is never saved or logged. The Claude key lives only in Convex settings (`npx convex env set ANTHROPIC_API_KEY`, which asks for it).
 
-To pause "Show my week": `npx convex env set DAILY_RUNS 0 --prod`.
+Publish: `CONVEX_DEPLOYMENT=prod:chatty-spider-335 npx convex deploy`. Add `--deployment admin-4ce14:weekly-view-demo:production` to other commands for the live site.
+
+To pause "Show my week": `npx convex env set DAILY_RUNS 0 --deployment admin-4ce14:weekly-view-demo:production`.
