@@ -53,7 +53,7 @@ Work that is under way but not finished is planned. Work waiting on the leader's
 
 people: everyone who has an item or is waiting on the leader, in order of first appearance. Leave the leader out unless they did work themselves. If a message has no name, use "Someone".
 
-Use only what the messages say. Never guess a status, day, number, name or role: leave day, since or role empty when it isn't stated. Skip greetings, jokes, thanks and small talk. Write plain, calm sentences without jargon, emoji or a closing full stop. At most 20 people, 10 needs_you and 60 items; keep the most important. If the messages are not in English, write in their language.`;
+Use only what the messages say. Never guess a status, day, number, name or role: leave day, since or role empty when it isn't stated. A name doesn't tell you someone's gender: repeat the name or write "they", unless the messages themselves say he or she. Skip greetings, jokes, thanks and small talk. Write plain, calm sentences without jargon, emoji or a closing full stop. At most 20 people, 10 needs_you and 60 items; keep the most important. If the messages are not in English, write in their language.`;
 
 const clean = (s: unknown, max: number) => (typeof s === "string" ? s.replace(/\s+/g, " ").trim().slice(0, max) : "");
 
