@@ -87,6 +87,7 @@ function toView(raw: any): View {
 export async function makeView(apiKey: string, messages: string): Promise<Result> {
   // logLevel "off": the SDK must never print a request, because a request holds the pasted text.
   const client = new Anthropic({ apiKey, timeout: 60_000, maxRetries: 1, logLevel: "off" });
+  const began = Date.now();
   const reply = await client.beta.messages
     .stream({
       model: MODEL,
@@ -99,6 +100,9 @@ export async function makeView(apiKey: string, messages: string): Promise<Result
       messages: [{ role: "user", content: `<messages>\n${messages.replace(/<(\/?)messages>/gi, "‹$1messages›")}\n</messages>` }],
     })
     .finalMessage();
+
+  // Numbers only, to watch cost and speed. Never the text or the answer.
+  console.log(`Run: ${reply.usage.input_tokens} tokens in, ${reply.usage.output_tokens} out, ${Math.round((Date.now() - began) / 1000)}s, ${reply.model}, ${reply.stop_reason}`);
 
   if (reply.stop_reason === "refusal") return { kind: "declined" };
   if (reply.stop_reason === "max_tokens") return { kind: "too-much" };
