@@ -1,0 +1,13 @@
+{
+  "name": "weekly-view-demo",
+  "private": true,
+  "type": "module",
+  "description": "Public demo: paste team messages, get a one-page weekly view.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "convex": "^1.52.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}
